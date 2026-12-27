@@ -1,0 +1,30 @@
+name: macOS 27
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  info:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: macOS version
+        run: sw_vers
+
+      - name: Hardware
+        run: |
+          uname -a
+          sysctl -n machdep.cpu.brand_string
+          sysctl -n hw.ncpu
+          echo "$(( $(sysctl -n hw.memsize) / 1024 / 1024 / 1024 )) GB RAM"
+          df -h /
+
+      - name: Xcode
+        run: |
+          xcodebuild -version
+          ls -d /Applications/Xcode_*.app
+          xcrun simctl list runtimes
